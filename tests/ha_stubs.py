@@ -70,6 +70,7 @@ def install() -> None:
 
     ha_const.UnitOfArea = _UnitOfArea  # type: ignore[attr-defined]
     ha_const.UnitOfTime = _UnitOfTime  # type: ignore[attr-defined]
+    ha_const.UnitOfTemperature = type("UnitOfTemperature", (), {"CELSIUS": "°C"})  # type: ignore[attr-defined]
 
     class _EntityCategory:
         CONFIG = "config"
@@ -503,6 +504,8 @@ def install() -> None:
         DURATION = "duration"
         ENUM = "enum"
         TIMESTAMP = "timestamp"
+        TEMPERATURE = "temperature"
+        HUMIDITY = "humidity"
 
     class _SensorStateClass:
         MEASUREMENT = "measurement"

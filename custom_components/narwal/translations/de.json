@@ -93,6 +93,30 @@
       },
       "dry_dock_bag_end": {
         "name": "Stationsbeutel-Trocknung endet"
+      },
+      "robot_clean_water_tank": {
+        "name": "Frischwassertank Roboter",
+        "state": {
+          "empty": "Leer",
+          "partial": "Teilweise",
+          "full": "Voll"
+        }
+      },
+      "robot_sewage_tank": {
+        "name": "Schmutzwassertank Roboter",
+        "state": {
+          "not_full": "Nicht voll",
+          "full": "Voll"
+        }
+      },
+      "robot_temperature": {
+        "name": "Temperatur Roboter"
+      },
+      "robot_humidity": {
+        "name": "Luftfeuchte Roboter"
+      },
+      "robot_dust_density": {
+        "name": "Staubdichte"
       }
     },
     "binary_sensor": {
@@ -130,6 +154,30 @@
       },
       "replacement_required": {
         "name": "Austausch nötig"
+      },
+      "robot_mop_left_installed": {
+        "name": "Mopp links eingesetzt"
+      },
+      "robot_mop_right_installed": {
+        "name": "Mopp rechts eingesetzt"
+      },
+      "robot_roll_brush_installed": {
+        "name": "Walzenbürste eingesetzt"
+      },
+      "robot_dust_bag_installed": {
+        "name": "Staubbeutel im Roboter eingesetzt"
+      },
+      "robot_dust_box_installed": {
+        "name": "Staubbehälter im Roboter eingesetzt"
+      },
+      "robot_charger_contact": {
+        "name": "Ladekontakt"
+      },
+      "robot_bumper": {
+        "name": "Stoßfänger ausgelöst"
+      },
+      "robot_cliff": {
+        "name": "Absturzsensor ausgelöst"
       }
     },
     "select": {

@@ -378,3 +378,6 @@ class WorkingStatusField(IntEnum):
     AREA = 2  # coveredArea (float32) — m²
     ELAPSED_TIME = 3  # timeConsuming — session elapsed seconds
     REMAINING_TIME = 4  # remainedTime — seconds
+
+# Broadcast: RobotSensorInfo{1: RobotSensorData}, see models.parse_robot_sensor_info.
+TOPIC_ROBOT_SENSOR_INFO = "developer/robot_sensor_info"

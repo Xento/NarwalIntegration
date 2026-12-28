@@ -21,6 +21,7 @@ from .coordinator import NarwalCoordinator
 from .drying_sensors import MOP_DRYING_SCAN_INTERVAL, drying_sensors
 from .entity import NarwalDockEntity, NarwalEntity
 from .narwal_client import NarwalState
+from .robot_sensors import ROBOT_SENSORS, NarwalRobotSensor
 
 # Product keys for models without an auto-detergent tank.
 _NO_DETERGENT_KEYS = product_keys_for_model("Narwal Flow") | product_keys_for_model("Narwal Flow 2")
@@ -156,6 +157,7 @@ async def async_setup_entry(
     ]
     entities.append(NarwalChargingStateSensor(coordinator))
     entities.extend(drying_sensors(coordinator))
+    entities += [NarwalRobotSensor(coordinator, d) for d in ROBOT_SENSORS]
     async_add_entities(entities)
 
 

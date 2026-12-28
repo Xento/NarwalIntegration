@@ -24,6 +24,7 @@ from .const import (
 from .coordinator import NarwalCoordinator
 from .entity import NarwalDockEntity, NarwalEntity
 from .narwal_client import NarwalState
+from .robot_sensors import ROBOT_BINARY_SENSORS, NarwalRobotBinarySensor
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -170,6 +171,7 @@ async def async_setup_entry(
         )
         for description in BINARY_SENSOR_DESCRIPTIONS
     ]
+    entities += [NarwalRobotBinarySensor(coordinator, d) for d in ROBOT_BINARY_SENSORS]
     async_add_entities(entities)
 
 

@@ -93,6 +93,30 @@
       },
       "dry_dock_bag_end": {
         "name": "Dock bag drying ends"
+      },
+      "robot_clean_water_tank": {
+        "name": "Robot clean water tank",
+        "state": {
+          "empty": "Empty",
+          "partial": "Partial",
+          "full": "Full"
+        }
+      },
+      "robot_sewage_tank": {
+        "name": "Robot dirty water tank",
+        "state": {
+          "not_full": "Not full",
+          "full": "Full"
+        }
+      },
+      "robot_temperature": {
+        "name": "Robot temperature"
+      },
+      "robot_humidity": {
+        "name": "Robot humidity"
+      },
+      "robot_dust_density": {
+        "name": "Dust density"
       }
     },
     "binary_sensor": {
@@ -130,6 +154,30 @@
       },
       "replacement_required": {
         "name": "Replacement required"
+      },
+      "robot_mop_left_installed": {
+        "name": "Left mop installed"
+      },
+      "robot_mop_right_installed": {
+        "name": "Right mop installed"
+      },
+      "robot_roll_brush_installed": {
+        "name": "Roll brush installed"
+      },
+      "robot_dust_bag_installed": {
+        "name": "Robot dust bag installed"
+      },
+      "robot_dust_box_installed": {
+        "name": "Robot dust bin installed"
+      },
+      "robot_charger_contact": {
+        "name": "Charger contact"
+      },
+      "robot_bumper": {
+        "name": "Bumper pressed"
+      },
+      "robot_cliff": {
+        "name": "Cliff sensor triggered"
       }
     },
     "select": {

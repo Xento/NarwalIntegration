@@ -60,6 +60,7 @@ from .const import (
     TOPIC_CMD_WASH_MOP,
     TOPIC_CMD_WASH_MOP_BY_ROBOT_STATUS,
     TOPIC_CMD_YELL,
+    TOPIC_ROBOT_SENSOR_INFO,
     UNACKNOWLEDGED_TOPICS,
     UNAWAITED_ACK_WINDOW,
     WAKE_TIMEOUT,
@@ -74,13 +75,12 @@ from .const import (
     fan_level_for_live_command,
 )
 from .models import (
-    dock_fields_report_off_dock,
+    DOCK_DRYING_TASKS,
     DOCK_TASK_DRY_DOCK_BAG,
     DOCK_TASK_DRY_DUST_BIN,
     DOCK_TASK_DRY_MOP,
     DOCK_TASK_EMPTY_DUSTBIN,
     DOCK_TASK_KEYS,
-    DOCK_DRYING_TASKS,
     DOCK_TASK_WASH_MOP,
     CommandResponse,
     DeviceInfo,
@@ -88,7 +88,9 @@ from .models import (
     MapData,
     MapDisplayData,
     NarwalState,
+    dock_fields_report_off_dock,
     feature_values,
+    parse_robot_sensor_info,
 )
 from .protocol import (
     PROTOBUF_FIELD5_TAG,
@@ -840,6 +842,8 @@ class NarwalClient:
             self.state.update_from_download_status(decoded)
         elif short_topic == "map/display_map":
             self._update_from_display_map_broadcast(decoded)
+        elif short_topic == TOPIC_ROBOT_SENSOR_INFO:
+            self._update_robot_sensor_data(decoded)
         if self.on_state_update:
             self.on_state_update(self.state)
 
@@ -899,6 +903,15 @@ class NarwalClient:
     # broadcast periods in ms. The app asks for 2 s periods, keeps the request
     # alive for 60 s and renews it after half of that.
     _TOPIC_PERIOD_MS = 2000
+    # RobotSensorData every 2 s (TopicDuration field 8). Only requested while
+    # some entity needs it: the app asks for it in its diagnosis tool only.
+    sensor_data_wanted = False
+
+    def _update_robot_sensor_data(self, decoded: dict[str, Any]) -> None:
+        data = parse_robot_sensor_info(decoded)
+        if data is not None:
+            self.state.robot_sensor_data = data
+            self.state.robot_sensor_time = time.monotonic()
 
     def _build_topic_subscription(self, duration: int = 600) -> bytes:
         """Build the active_robot_publish request for ``duration`` seconds.
@@ -914,6 +927,8 @@ class NarwalClient:
             + self._encode_varint_field(2, self._TOPIC_PERIOD_MS)
             + self._encode_varint_field(3, self._TOPIC_PERIOD_MS)
         )
+        if self.sensor_data_wanted:
+            periods += self._encode_varint_field(8, self._TOPIC_PERIOD_MS)
         return self._encode_bytes_field(1, periods) + self._encode_varint_field(
             2, max(1, int(duration)) * 1000
         )
@@ -1462,6 +1477,8 @@ class NarwalClient:
                 self.state.update_from_download_status(decoded)
             elif short_topic == "map/display_map":
                 self._update_from_display_map_broadcast(decoded)
+            elif short_topic == TOPIC_ROBOT_SENSOR_INFO:
+                self._update_robot_sensor_data(decoded)
 
         raise NarwalCommandError(
             f"No field5 response within {timeout}s"

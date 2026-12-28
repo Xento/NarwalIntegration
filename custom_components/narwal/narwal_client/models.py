@@ -255,6 +255,18 @@ def _to_float32(val: Any) -> float | None:
     return None
 
 
+
+def parse_robot_sensor_info(decoded: dict[str, Any]) -> dict[str, Any] | None:
+    """Return RobotSensorData from a developer/robot_sensor_info broadcast.
+
+    proto3 omits false booleans and zero values, so a missing field in a fresh
+    message means false/0, not unknown.
+    """
+    data = decoded.get("1") if isinstance(decoded, dict) else None
+    if data in ("", b""):
+        return {}
+    return data if isinstance(data, dict) else None
+
 def overlay_to_grid(value: float, origin: int) -> float | None:
     """Convert a Narwal map/display_map coordinate to a grid coordinate."""
     if not math.isfinite(value):
@@ -1024,6 +1036,10 @@ class NarwalState:
     # Map
     map_data: MapData | None = None
     map_display_data: MapDisplayData | None = None
+    # developer/robot_sensor_info broadcast (RobotSensorInfo{1: RobotSensorData}),
+    # only sent while subscribed with robotSensorDataDuration; monotonic receive time.
+    robot_sensor_data: dict[str, Any] | None = None
+    robot_sensor_time: float = 0.0
 
     # Download / upgrade status
     download_status: int = 0  # download_status field 3 (state)
